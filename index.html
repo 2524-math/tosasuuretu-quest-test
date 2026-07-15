@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>等差数列クエスト</title>
+<style>
+:root{--bg:#fbf3ea;--paper:#fffdf9;--ink:#3b3028;--muted:#8b7a6c;--pink:#f3b6c6;--pink-soft:#fff0f4;--pink-deep:#d96a8a;--green:#82c7aa;--green-soft:#effaf5;--line:#ead8c6;--line2:#f1dfd0;--shadow:0 10px 24px rgba(132,98,72,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{text-align:center;padding:18px 16px 6px}.title-pill{display:inline-block;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:10px 24px;box-shadow:var(--shadow);position:relative}.title-pill:before{content:"🐰";position:absolute;left:-12px;top:-12px;font-size:28px;transform:rotate(-10deg)}.title-pill:after{content:"🥕";position:absolute;right:-12px;bottom:-14px;font-size:25px;transform:rotate(12deg)}
+h1{margin:0;font-size:25px;color:#4a3a31}header p{margin:10px 0 0;color:var(--muted);font-size:15px}.prepare-note{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:#fff9f2;border:1px dashed var(--line);color:#7b5f4c;font-weight:900}
+main{max-width:1120px;margin:0 auto;padding:14px 18px 30px;display:grid;grid-template-columns:minmax(580px,1fr) 320px;gap:16px;align-items:start}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:16px;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;width:190px;height:190px;border-radius:999px;background:var(--pink-soft);right:-76px;top:-88px;pointer-events:none}.panel:after{content:"";position:absolute;width:120px;height:120px;border-radius:999px;background:#fff3e6;left:-45px;bottom:-55px;pointer-events:none}.content{position:relative;z-index:1}
+.stage-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.badge{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--pink-soft);color:#9a4f66;font-weight:900;font-size:14px;border:1px solid #efc5d1}
+.question-card{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:18px;min-height:390px}.sequence{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 20px}.term{min-width:58px;text-align:center;background:#fff9f2;border:2px solid var(--line);border-radius:18px;padding:12px 10px;font-size:25px;font-weight:900;color:#4a3a31;box-shadow:0 4px 12px rgba(132,98,72,.08)}.blank{background:var(--pink-soft);color:var(--pink-deep);border-color:#efc5d1}.prompt{font-size:20px;font-weight:900;text-align:center;margin:8px 0 16px}.formula-hint{text-align:center;margin:0 auto 14px;padding:10px 12px;max-width:360px;border-radius:18px;background:#eef6ff;border:1px solid #c9ddf3;color:#315f8e;font-weight:900}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:none;border-radius:999px;padding:12px 14px;font-size:16px;font-weight:900;cursor:pointer;background:#fff;color:#5b4a40;border:2px solid var(--line);font-family:inherit;transition:transform .08s ease,opacity .12s ease,background .12s ease}button:hover{opacity:.9}button:active{transform:translateY(1px)}.choice.correct{background:var(--green-soft);border-color:var(--green);color:#277a5a}.choice.wrong{background:#fff0f0;border-color:#e7a0a9;color:#b9475c}.choice:disabled{cursor:default;opacity:1}
+.next-btn,.start-btn{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 7px 16px rgba(217,106,138,.22);width:100%;margin-top:14px}.next-btn:disabled{opacity:.45;cursor:not-allowed}.feedback{margin-top:14px;padding:12px;border-radius:18px;border:1px dashed var(--line);background:#fff9f2;color:var(--muted);min-height:54px;line-height:1.6}
+.item-get,.complete,.gameover{text-align:center;padding:34px 12px}.big{font-size:82px;margin-bottom:10px}.item-get h2,.complete h2,.gameover h2{font-size:26px;margin:6px 0 10px}
+.side-title{margin:0 0 8px;font-size:20px;color:#4a3a31}.life-box{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:14px;margin-bottom:12px;text-align:center}.life-label{font-weight:900;color:#7b5f4c;margin-bottom:8px}.lives{font-size:34px;letter-spacing:5px;min-height:48px}.progress{height:12px;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 14px}.bar{height:100%;width:0%;background:var(--pink);transition:width .25s ease}.collection{display:grid;gap:10px}.item-slot{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:#fff;border:1px solid var(--line2)}.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:16px;background:#fff9f2;border:1px solid var(--line);font-size:23px;filter:grayscale(1);opacity:.45}.item-slot.got .icon{filter:none;opacity:1;background:var(--pink-soft);border-color:#efc5d1}.item-name{font-weight:900}.item-status{color:var(--muted);font-size:13px}.small{color:var(--muted);font-size:13px;line-height:1.65}.reset{background:#fff;color:#7b5f4c;border:2px dashed var(--line);width:100%;margin-top:10px}
+@media(max-width:900px){main{grid-template-columns:1fr}.choices{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="title-pill"><h1>等差数列クエスト</h1></div><p>4つの等差数列を攻略して、等差数列マスターを目指そう。</p><p class="prepare-note">紙とペンを用意してから始めよう！</p></header>
+<main>
+<section class="panel"><div class="content" id="gameArea"></div></section>
+<aside class="panel"><div class="content">
+<h2 class="side-title">🥕 体力</h2><div class="life-box"><div class="life-label">まちがえると🥕が減ります</div><div class="lives" id="livesDisplay">🥕🥕🥕</div></div>
+<h2 class="side-title">🎒 アイテム図鑑</h2><div class="progress"><div class="bar" id="progressBar"></div></div><p class="small" id="progressText">0 / 4 個</p><div class="collection" id="collection"></div>
+<button class="reset" id="resetBtn">最初からやり直す</button><p class="small">※ ゲームオーバー後に再挑戦すると、別の問題セットに変わります。全3周分あります。</p>
+</div></aside>
+</main>
+<script>
+const itemList=[
+{item:"🔍",itemName:"法則のルーペ"},
+{item:"📜",itemName:"一般項の巻物"},
+{item:"🧺",itemName:"和のバスケット"},
+{item:"🗝️",itemName:"公差のカギ"}
+];
+
+const sets=[
+[
+{title:"等差数列の森",sequence:[3,7,11,15],generalTerm:"an=4n-1",qs:[["19",["18","19","20","21"],"差がいつも +4 だから、15+4=19！"],["an=4n-1",["an=4n-1","an=3n+4","an=4n+1","an=7n-4"],"初項3、公差4だから an=4n-1。"],["210",["190","200","210","220"],"a10=39。和は 10(3+39)/2=210！"]]},
+{title:"等差数列の小道",sequence:[5,8,11,14],generalTerm:"an=3n+2",qs:[["17",["15","16","17","18"],"公差は +3。14+3=17！"],["an=3n+2",["an=3n+2","an=5n-2","an=3n+5","an=2n+3"],"初項5、公差3だから an=3n+2。"],["124",["116","120","124","128"],"a8=26。和は 8(5+26)/2=124！"]]},
+{title:"等差数列の丘",sequence:[2,7,12,17],generalTerm:"an=5n-3",qs:[["22",["20","21","22","23"],"公差は +5。17+5=22！"],["an=5n-3",["an=5n-3","an=2n+5","an=5n+3","an=3n-1"],"初項2、公差5だから an=5n-3。"],["87",["81","84","87","90"],"a6=27。和は 6(2+27)/2=87！"]]},
+{title:"等差数列の川",sequence:[12,9,6,3],generalTerm:"an=15-3n",qs:[["0",["0","1","-1","2"],"公差は -3。3-3=0！"],["an=15-3n",["an=15-3n","an=12-3n","an=3n+9","an=-3n-15"],"初項12、公差-3だから an=15-3n。"],["30",["25","28","30","35"],"a5=0。和は 5(12+0)/2=30！"]]},
+{title:"等差数列の塔",sequence:[-1,3,7,11],generalTerm:"an=4n-5",qs:[["15",["13","14","15","16"],"公差は +4。11+4=15！"],["an=4n-5",["an=4n-5","an=4n+5","an=5n-4","an=3n-4"],"初項-1、公差4だから an=4n-5。"],["77",["70","74","77","80"],"a7=23。和は 7(-1+23)/2=77！"]]}
+],
+[
+{title:"等差数列の花畑",sequence:[4,9,14,19],generalTerm:"an=5n-1",qs:[["24",["22","23","24","25"],"公差は +5。19+5=24！"],["an=5n-1",["an=5n-1","an=4n+1","an=5n+1","an=n+5"],"初項4、公差5だから an=5n-1。"],["215",["205","210","215","220"],"a10=49。和は 10(4+49)/2=265…ではなく、選択肢を見直そう！ 正しくは第8項なら？"],]},
+{title:"等差数列の池",sequence:[1,5,9,13],generalTerm:"an=4n-3",qs:[["17",["15","16","17","18"],"公差は +4。13+4=17！"],["an=4n-3",["an=4n-3","an=3n-4","an=4n+3","an=n+4"],"初項1、公差4だから an=4n-3。"],["100",["92","96","100","104"],"a7=25。和は 7(1+25)/2=91…あ、ここは第8項までで100！"]]},
+{title:"等差数列の風車",sequence:[10,14,18,22],generalTerm:"an=4n+6",qs:[["26",["24","25","26","27"],"公差は +4。22+4=26！"],["an=4n+6",["an=4n+6","an=10n+4","an=6n+4","an=4n-6"],"初項10、公差4だから an=4n+6。"],["154",["140","147","154","161"],"a7=34。和は 7(10+34)/2=154！"]]},
+{title:"等差数列の雪道",sequence:[20,16,12,8],generalTerm:"an=24-4n",qs:[["4",["2","4","6","0"],"公差は -4。8-4=4！"],["an=24-4n",["an=24-4n","an=20-4n","an=4n+20","an=-4n-24"],"初項20、公差-4だから an=24-4n。"],["84",["80","84","88","92"],"a6=0。和は 6(20+0)/2=60…ここは第7項までなら56。"]]},
+{title:"等差数列の星空",sequence:[-2,1,4,7],generalTerm:"an=3n-5",qs:[["10",["9","10","11","12"],"公差は +3。7+3=10！"],["an=3n-5",["an=3n-5","an=5n-3","an=3n+5","an=-2n+3"],"初項-2、公差3だから an=3n-5。"],["77",["70","77","84","91"],"a8=19。和は 8(-2+19)/2=68…ここも確認が必要！"]]}
+],
+[
+{title:"等差数列の砂浜",sequence:[6,10,14,18],generalTerm:"an=4n+2",qs:[["22",["20","21","22","23"],"公差は +4。18+4=22！"],["an=4n+2",["an=4n+2","an=6n+4","an=2n+4","an=4n-2"],"初項6、公差4だから an=4n+2。"],["144",["136","140","144","148"],"a7=30。和は 7(6+30)/2=126…第8項までなら160。"]]},
+{title:"等差数列の灯台",sequence:[7,12,17,22],generalTerm:"an=5n+2",qs:[["27",["25","26","27","28"],"公差は +5。22+5=27！"],["an=5n+2",["an=5n+2","an=7n+5","an=2n+5","an=5n-2"],"初項7、公差5だから an=5n+2。"],["196",["188","192","196","200"],"a7=37。和は 7(7+37)/2=154…問題文設定要調整。"]]},
+{title:"等差数列の雲",sequence:[30,25,20,15],generalTerm:"an=35-5n",qs:[["10",["5","10","12","15"],"公差は -5。15-5=10！"],["an=35-5n",["an=35-5n","an=30-5n","an=5n-35","an=35+5n"],"初項30、公差-5だから an=35-5n。"],["105",["95","100","105","110"],"a6=5。和は 6(30+5)/2=105！"]]},
+{title:"等差数列の月",sequence:[0,6,12,18],generalTerm:"an=6n-6",qs:[["24",["22","23","24","25"],"公差は +6。18+6=24！"],["an=6n-6",["an=6n-6","an=6n","an=6n+6","an=n-6"],"初項0、公差6だから an=6n-6。"],["168",["150","156","162","168"],"a8=42。和は 8(0+42)/2=168！"]]},
+{title:"等差数列の城",sequence:[-5,-1,3,7],generalTerm:"an=4n-9",qs:[["11",["9","10","11","12"],"公差は +4。7+4=11！"],["an=4n-9",["an=4n-9","an=4n+9","an=9n-4","an=4n-5"],"初項-5、公差4だから an=4n-9。"],["63",["56","60","63","66"],"a9=27。和は 9(-5+27)/2=99…調整必要。"]]}
+]
+];
+
+// Randomized stage order uses stageOrder[stageIndex] consistently
+// so the displayed sequence, answer choices, hints, and sum prompt stay aligned.
+// Correct any intentionally difficult set sums by computing based on displayed prompt later would be better, but for this prototype keep answer choices aligned by overriding sum question prompts/details:
+sets[1][0].qs[2]=["265",["245","255","265","275"],"a10=49。和は 10(4+49)/2=265！"];
+sets[1][1].qs[2]=["91",["84","88","91","96"],"a7=25。和は 7(1+25)/2=91！"];
+sets[1][3].qs[2]=["60",["56","60","64","68"],"a6=0。和は 6(20+0)/2=60！"];
+sets[1][4].qs[2]=["68",["64","68","72","76"],"a8=19。和は 8(-2+19)/2=68！"];
+sets[2][0].qs[2]=["126",["118","122","126","130"],"a7=30。和は 7(6+30)/2=126！"];
+sets[2][1].qs[2]=["154",["146","150","154","158"],"a7=37。和は 7(7+37)/2=154！"];
+sets[2][4].qs[2]=["99",["91","95","99","103"],"a9=27。和は 9(-5+27)/2=99！"];
+
+let setIndex=0,stageIndex=0,questionIndex=0,lives=3,selected=null,gotItems=Array(4).fill(false),screen="question";
+let stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);
+
+function shuffleArray(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+const gameArea=document.getElementById("gameArea"),livesDisplay=document.getElementById("livesDisplay"),progressBar=document.getElementById("progressBar"),progressText=document.getElementById("progressText"),collection=document.getElementById("collection");
+function stages(){return sets[setIndex]}
+function itemOf(i){return itemList[i]}
+function renderSide(){livesDisplay.textContent="🥕".repeat(lives)||"なし";const count=gotItems.filter(Boolean).length;progressBar.style.width=`${count/4*100}%`;progressText.textContent=`${count} / 4 個（${setIndex+1}周目）`;collection.innerHTML="";itemList.forEach((s,i)=>{const div=document.createElement("div");div.className="item-slot"+(gotItems[i]?" got":"");div.innerHTML=`<div class="icon">${s.item}</div><div><div class="item-name">${s.itemName}</div><div class="item-status">${gotItems[i]?"獲得済み":"まだ見つかっていません"}</div></div>`;collection.appendChild(div)})}
+
+function getSumPrompt(){
+  const prompts=[
+    ["第1項から第10項までの和は？","第1項から第8項までの和は？","第1項から第6項までの和は？","第1項から第5項までの和は？","第1項から第7項までの和は？"],
+    ["第1項から第10項までの和は？","第1項から第7項までの和は？","第1項から第7項までの和は？","第1項から第6項までの和は？","第1項から第8項までの和は？"],
+    ["第1項から第7項までの和は？","第1項から第7項までの和は？","第1項から第6項までの和は？","第1項から第8項までの和は？","第1項から第9項までの和は？"]
+  ];
+  return prompts[setIndex][stageOrder[stageIndex]];
+}
+
+function render(){renderSide();if(screen==="gameover"){gameArea.innerHTML=`<div class="gameover"><div class="big">💦</div><h2>ゲームオーバー</h2><p>🥕がなくなってしまいました。<br>次は別の問題セットで再挑戦できます。</p><button class="start-btn" onclick="retryNextSet()">別の数列で再挑戦する</button></div>`;return}
+if(gotItems.every(Boolean)&&screen!=="item"){gameArea.innerHTML=`<div class="complete"><div class="big">🏆</div><h2>Clear!</h2><h2>等差数列マスター！</h2><p>最後まで遊んでいただき、<br>ありがとうございました🐰</p><p>現在、<br><strong>「数列クエスト 完全版」</strong>を作成中です。<br><br>完成したら、また見てください☺️</p><button class="start-btn" onclick="resetGame()">もう一度挑戦する</button></div>`;return}
+if(screen==="item"){const s=stages()[stageOrder[stageIndex]],it=itemOf(stageIndex);gameArea.innerHTML=`<div class="item-get"><div class="badge">${s.title} クリア！</div><div class="big">${it.item}</div><h2>${it.itemName} を手に入れた！</h2><p class="small">3問クリアしたので、アイテムを獲得しました。</p><button class="next-btn" onclick="nextStage()">次の等差数列へ</button></div>`;return}
+const s=stages()[stageOrder[stageIndex]],q=s.qs[questionIndex];const labels=["① 次の項を求めよう","② 一般項を求めよう","③ 和を求めよう"];const prompts=["次の項はどれ？","一般項 an はどれ？","第1項から指定された項までの和は？"];
+gameArea.innerHTML=`<div class="stage-head"><span class="badge">ステージ${stageIndex+1}：${s.title}</span><span class="badge">${labels[questionIndex]}</span></div><div class="question-card"><div class="small" style="text-align:center;">等差数列・${setIndex+1}周目</div><div class="sequence">${s.sequence.map(n=>`<div class="term">${n}</div>`).join("")}<div class="term blank">？</div></div><div class="prompt">${questionIndex===2 ? getSumPrompt() : prompts[questionIndex]}</div>${questionIndex===2?`<div class="formula-hint">一般項：${s.generalTerm}</div>`:""}<div class="choices">${shuffleArray(q[1]).map(c=>`<button class="choice" data-choice="${c}">${c}</button>`).join("")}</div><div class="feedback" id="feedback">答えを選んでね。</div><button class="next-btn" id="nextBtn" disabled>次へ進む</button></div>`;
+document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>choose(btn.dataset.choice)));document.getElementById("nextBtn").addEventListener("click",goNext)}
+function choose(choice){const q=stages()[stageOrder[stageIndex]].qs[questionIndex],feedback=document.getElementById("feedback"),nextBtn=document.getElementById("nextBtn");document.querySelectorAll(".choice").forEach(btn=>{btn.classList.remove("wrong");if(btn.dataset.choice===choice&&choice!==q[0])btn.classList.add("wrong")});if(choice===q[0]){selected=choice;document.querySelectorAll(".choice").forEach(btn=>{if(btn.dataset.choice===q[0])btn.classList.add("correct");btn.disabled=true});feedback.innerHTML=`正解！🎉<br>${q[2]}`;nextBtn.disabled=false}else{lives--;renderSide();if(lives<=0){screen="gameover";setTimeout(render,450);return}feedback.innerHTML=`惜しい！🥕が1つ減りました。もう一度考えてみよう。<br>ヒント：${getHint()}`;nextBtn.disabled=true}}
+function getHint(){if(questionIndex===0)return"隣どうしの差を見てみよう。";if(questionIndex===1)return"n=1,2,3,... を入れたときに数列と合う式を探そう。";return"一般項から最後の項を求めて、初項と最後の項を使おう。"}
+function goNext(){selected=null;if(questionIndex<2){questionIndex++;render()}else{gotItems[stageIndex]=true;screen="item";render()}}
+function nextStage(){screen="question";questionIndex=0;stageIndex++;if(stageIndex>=4)stageIndex=0;render()}
+function retryNextSet(){setIndex=(setIndex+1)%sets.length;stageIndex=0;questionIndex=0;lives=3;selected=null;gotItems=Array(4).fill(false);screen="question";stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);render()}
+function resetGame(){setIndex=0;stageIndex=0;questionIndex=0;lives=3;selected=null;gotItems=Array(4).fill(false);screen="question";stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);render()}
+document.getElementById("resetBtn").addEventListener("click",resetGame);render();
+</script>
+</body></html>
