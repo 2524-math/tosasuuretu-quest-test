@@ -18,6 +18,93 @@ main{max-width:1120px;margin:0 auto;padding:14px 18px 30px;display:grid;grid-tem
 .item-get,.complete,.gameover{text-align:center;padding:34px 12px}.big{font-size:82px;margin-bottom:10px}.item-get h2,.complete h2,.gameover h2{font-size:26px;margin:6px 0 10px}
 .side-title{margin:0 0 8px;font-size:20px;color:#4a3a31}.life-box{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:14px;margin-bottom:12px;text-align:center}.life-label{font-weight:900;color:#7b5f4c;margin-bottom:8px}.lives{font-size:34px;letter-spacing:5px;min-height:48px}.progress{height:12px;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 14px}.bar{height:100%;width:0%;background:var(--pink);transition:width .25s ease}.collection{display:grid;gap:10px}.item-slot{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:#fff;border:1px solid var(--line2)}.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:16px;background:#fff9f2;border:1px solid var(--line);font-size:23px;filter:grayscale(1);opacity:.45}.item-slot.got .icon{filter:none;opacity:1;background:var(--pink-soft);border-color:#efc5d1}.item-name{font-weight:900}.item-status{color:var(--muted);font-size:13px}.small{color:var(--muted);font-size:13px;line-height:1.65}.reset{background:#fff;color:#7b5f4c;border:2px dashed var(--line);width:100%;margin-top:10px}
 @media(max-width:900px){main{grid-template-columns:1fr}.choices{grid-template-columns:1fr}}
+
+.complete{
+  position:relative;
+  text-align:center;
+  padding:36px 14px 30px;
+  overflow:hidden;
+}
+.complete .clear-title{
+  font-size:38px;
+  margin:4px 0 8px;
+  color:#d96a8a;
+  letter-spacing:2px;
+  text-shadow:0 3px 0 #fff,0 6px 14px rgba(217,106,138,.22);
+}
+.complete .master-title{
+  font-size:28px;
+  margin:0 0 20px;
+  color:#4a3a31;
+}
+.complete .celebration-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  font-size:34px;
+  margin:4px 0 14px;
+}
+.complete .item-showcase{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(70px,1fr));
+  gap:10px;
+  max-width:520px;
+  margin:18px auto 22px;
+}
+.complete .final-item{
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:20px;
+  padding:12px 8px;
+  box-shadow:0 6px 14px rgba(132,98,72,.10);
+}
+.complete .final-item .final-icon{
+  font-size:34px;
+  margin-bottom:6px;
+}
+.complete .final-item .final-name{
+  font-size:13px;
+  font-weight:900;
+  color:#6a5548;
+  line-height:1.4;
+}
+.complete .next-quest{
+  display:inline-block;
+  margin-top:4px;
+  padding:11px 20px;
+  border-radius:999px;
+  background:var(--pink-soft);
+  border:2px solid #efc5d1;
+  color:#9a4f66;
+  font-size:21px;
+  font-weight:900;
+}
+.complete .journey{
+  margin-top:16px;
+  font-size:18px;
+  font-weight:900;
+  color:#7b5f4c;
+}
+.complete .sparkle{
+  position:absolute;
+  font-size:28px;
+  pointer-events:none;
+  animation:floatSparkle 2.2s ease-in-out infinite;
+}
+.complete .s1{left:7%;top:10%}
+.complete .s2{right:8%;top:14%;animation-delay:.4s}
+.complete .s3{left:14%;bottom:20%;animation-delay:.8s}
+.complete .s4{right:13%;bottom:22%;animation-delay:1.1s}
+@keyframes floatSparkle{
+  0%,100%{transform:translateY(0) rotate(0deg);opacity:.75}
+  50%{transform:translateY(-9px) rotate(8deg);opacity:1}
+}
+@media(max-width:600px){
+  .complete .item-showcase{grid-template-columns:repeat(2,1fr)}
+  .complete .clear-title{font-size:32px}
+}
+
 </style></head>
 <body>
 <header><div class="title-pill"><h1>等差数列クエスト</h1></div><p>4つの等差数列を攻略して、等差数列マスターを目指そう。</p><p class="prepare-note">紙とペンを用意してから始めよう！</p></header>
@@ -31,10 +118,10 @@ main{max-width:1120px;margin:0 auto;padding:14px 18px 30px;display:grid;grid-tem
 </main>
 <script>
 const itemList=[
-{item:"🔍",itemName:"法則のルーペ"},
 {item:"📜",itemName:"一般項の巻物"},
 {item:"🧺",itemName:"和のバスケット"},
-{item:"🗝️",itemName:"公差のカギ"}
+{item:"🗝️",itemName:"公差のカギ"},
+{item:"🏆",itemName:"等差数列のトロフィー"}
 ];
 
 const sets=[
@@ -61,8 +148,6 @@ const sets=[
 ]
 ];
 
-// Randomized stage order uses stageOrder[stageIndex] consistently
-// so the displayed sequence, answer choices, hints, and sum prompt stay aligned.
 // Correct any intentionally difficult set sums by computing based on displayed prompt later would be better, but for this prototype keep answer choices aligned by overriding sum question prompts/details:
 sets[1][0].qs[2]=["265",["245","255","265","275"],"a10=49。和は 10(4+49)/2=265！"];
 sets[1][1].qs[2]=["91",["84","88","91","96"],"a7=25。和は 7(1+25)/2=91！"];
@@ -72,8 +157,6 @@ sets[2][0].qs[2]=["126",["118","122","126","130"],"a7=30。和は 7(6+30)/2=126�
 sets[2][1].qs[2]=["154",["146","150","154","158"],"a7=37。和は 7(7+37)/2=154！"];
 sets[2][4].qs[2]=["99",["91","95","99","103"],"a9=27。和は 9(-5+27)/2=99！"];
 
-let setIndex=0,stageIndex=0,questionIndex=0,lives=3,selected=null,gotItems=Array(4).fill(false),screen="question";
-let stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);
 
 function shuffleArray(arr){
   const a=[...arr];
@@ -84,10 +167,20 @@ function shuffleArray(arr){
   return a;
 }
 
+let setIndex=0,stageIndex=0,questionIndex=0,lives=3,selected=null,gotItems=Array(4).fill(false),screen="question";
+let stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);
 const gameArea=document.getElementById("gameArea"),livesDisplay=document.getElementById("livesDisplay"),progressBar=document.getElementById("progressBar"),progressText=document.getElementById("progressText"),collection=document.getElementById("collection");
 function stages(){return sets[setIndex]}
 function itemOf(i){return itemList[i]}
 function renderSide(){livesDisplay.textContent="🥕".repeat(lives)||"なし";const count=gotItems.filter(Boolean).length;progressBar.style.width=`${count/4*100}%`;progressText.textContent=`${count} / 4 個（${setIndex+1}周目）`;collection.innerHTML="";itemList.forEach((s,i)=>{const div=document.createElement("div");div.className="item-slot"+(gotItems[i]?" got":"");div.innerHTML=`<div class="icon">${s.item}</div><div><div class="item-name">${s.itemName}</div><div class="item-status">${gotItems[i]?"獲得済み":"まだ見つかっていません"}</div></div>`;collection.appendChild(div)})}
+
+function currentStageIndex(){
+  return stageOrder[stageIndex];
+}
+
+function currentStage(){
+  return stages()[currentStageIndex()];
+}
 
 function getSumPrompt(){
   const prompts=[
@@ -95,21 +188,172 @@ function getSumPrompt(){
     ["第1項から第10項までの和は？","第1項から第7項までの和は？","第1項から第7項までの和は？","第1項から第6項までの和は？","第1項から第8項までの和は？"],
     ["第1項から第7項までの和は？","第1項から第7項までの和は？","第1項から第6項までの和は？","第1項から第8項までの和は？","第1項から第9項までの和は？"]
   ];
-  return prompts[setIndex][stageOrder[stageIndex]];
+  return prompts[setIndex][currentStageIndex()];
 }
 
-function render(){renderSide();if(screen==="gameover"){gameArea.innerHTML=`<div class="gameover"><div class="big">💦</div><h2>ゲームオーバー</h2><p>🥕がなくなってしまいました。<br>次は別の問題セットで再挑戦できます。</p><button class="start-btn" onclick="retryNextSet()">別の数列で再挑戦する</button></div>`;return}
-if(gotItems.every(Boolean)&&screen!=="item"){gameArea.innerHTML=`<div class="complete"><div class="big">🏆</div><h2>Clear!</h2><h2>等差数列マスター！</h2><p>最後まで遊んでいただき、<br>ありがとうございました🐰</p><p>現在、<br><strong>「数列クエスト 完全版」</strong>を作成中です。<br><br>完成したら、また見てください☺️</p><button class="start-btn" onclick="resetGame()">もう一度挑戦する</button></div>`;return}
-if(screen==="item"){const s=stages()[stageOrder[stageIndex]],it=itemOf(stageIndex);gameArea.innerHTML=`<div class="item-get"><div class="badge">${s.title} クリア！</div><div class="big">${it.item}</div><h2>${it.itemName} を手に入れた！</h2><p class="small">3問クリアしたので、アイテムを獲得しました。</p><button class="next-btn" onclick="nextStage()">次の等差数列へ</button></div>`;return}
-const s=stages()[stageOrder[stageIndex]],q=s.qs[questionIndex];const labels=["① 次の項を求めよう","② 一般項を求めよう","③ 和を求めよう"];const prompts=["次の項はどれ？","一般項 an はどれ？","第1項から指定された項までの和は？"];
-gameArea.innerHTML=`<div class="stage-head"><span class="badge">ステージ${stageIndex+1}：${s.title}</span><span class="badge">${labels[questionIndex]}</span></div><div class="question-card"><div class="small" style="text-align:center;">等差数列・${setIndex+1}周目</div><div class="sequence">${s.sequence.map(n=>`<div class="term">${n}</div>`).join("")}<div class="term blank">？</div></div><div class="prompt">${questionIndex===2 ? getSumPrompt() : prompts[questionIndex]}</div>${questionIndex===2?`<div class="formula-hint">一般項：${s.generalTerm}</div>`:""}<div class="choices">${shuffleArray(q[1]).map(c=>`<button class="choice" data-choice="${c}">${c}</button>`).join("")}</div><div class="feedback" id="feedback">答えを選んでね。</div><button class="next-btn" id="nextBtn" disabled>次へ進む</button></div>`;
-document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>choose(btn.dataset.choice)));document.getElementById("nextBtn").addEventListener("click",goNext)}
-function choose(choice){const q=stages()[stageOrder[stageIndex]].qs[questionIndex],feedback=document.getElementById("feedback"),nextBtn=document.getElementById("nextBtn");document.querySelectorAll(".choice").forEach(btn=>{btn.classList.remove("wrong");if(btn.dataset.choice===choice&&choice!==q[0])btn.classList.add("wrong")});if(choice===q[0]){selected=choice;document.querySelectorAll(".choice").forEach(btn=>{if(btn.dataset.choice===q[0])btn.classList.add("correct");btn.disabled=true});feedback.innerHTML=`正解！🎉<br>${q[2]}`;nextBtn.disabled=false}else{lives--;renderSide();if(lives<=0){screen="gameover";setTimeout(render,450);return}feedback.innerHTML=`惜しい！🥕が1つ減りました。もう一度考えてみよう。<br>ヒント：${getHint()}`;nextBtn.disabled=true}}
-function getHint(){if(questionIndex===0)return"隣どうしの差を見てみよう。";if(questionIndex===1)return"n=1,2,3,... を入れたときに数列と合う式を探そう。";return"一般項から最後の項を求めて、初項と最後の項を使おう。"}
-function goNext(){selected=null;if(questionIndex<2){questionIndex++;render()}else{gotItems[stageIndex]=true;screen="item";render()}}
-function nextStage(){screen="question";questionIndex=0;stageIndex++;if(stageIndex>=4)stageIndex=0;render()}
-function retryNextSet(){setIndex=(setIndex+1)%sets.length;stageIndex=0;questionIndex=0;lives=3;selected=null;gotItems=Array(4).fill(false);screen="question";stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);render()}
-function resetGame(){setIndex=0;stageIndex=0;questionIndex=0;lives=3;selected=null;gotItems=Array(4).fill(false);screen="question";stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);render()}
+function render(){
+  renderSide();
+
+  if(screen==="gameover"){
+    gameArea.innerHTML=`<div class="gameover"><div class="big">💦</div><h2>ゲームオーバー</h2><p>🥕がなくなってしまいました。<br>次は別の問題セットで再挑戦できます。</p><button class="start-btn" onclick="retryNextSet()">別の数列で再挑戦する</button></div>`;
+    return;
+  }
+
+  if(gotItems.every(Boolean) && screen!=="item"){
+    gameArea.innerHTML=`<div class="complete">
+      <div class="sparkle s1">✨</div>
+      <div class="sparkle s2">🎊</div>
+      <div class="sparkle s3">⭐</div>
+      <div class="sparkle s4">✨</div>
+
+      <div class="celebration-row">
+        <span>🎉</span>
+        <span>🐰</span>
+        <span>🎉</span>
+      </div>
+
+      <h2 class="clear-title">CLEAR！</h2>
+      <h2 class="master-title">等差数列マスター！</h2>
+
+      <div class="item-showcase">
+        ${itemList.map(it=>`
+          <div class="final-item">
+            <div class="final-icon">${it.item}</div>
+            <div class="final-name">${it.itemName}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <p>4つのアイテムがすべてそろった！</p>
+
+      <div class="next-quest">次は 等比数列クエスト</div>
+
+      <p class="journey">旅はまだまだ続く…🐰</p>
+
+      <button class="start-btn" onclick="resetGame()">もう一度挑戦する</button>
+    </div>`;
+    return;
+  }
+
+  if(screen==="item"){
+    const s=currentStage();
+    const it=itemOf(stageIndex);
+    gameArea.innerHTML=`<div class="item-get">
+      <div class="badge">${s.title} クリア！</div>
+      <div class="big">${it.item}</div>
+      <h2>${it.itemName} を手に入れた！</h2>
+      <p class="small">3問クリアしたので、アイテムを獲得しました。</p>
+      <button class="next-btn" onclick="nextStage()">次の等差数列へ</button>
+    </div>`;
+    return;
+  }
+
+  const s=currentStage();
+  const q=s.qs[questionIndex];
+  const labels=["① 次の項を求めよう","② 一般項を求めよう","③ 和を求めよう"];
+  const prompts=["次の項はどれ？","一般項 an はどれ？","第1項から指定された項までの和は？"];
+  const choices=shuffleArray(q[1]);
+
+  gameArea.innerHTML=`<div class="stage-head">
+    <span class="badge">ステージ${stageIndex+1}：${s.title}</span>
+    <span class="badge">${labels[questionIndex]}</span>
+  </div>
+  <div class="question-card">
+    <div class="small" style="text-align:center;">等差数列・${setIndex+1}周目</div>
+    <div class="sequence">${s.sequence.map(n=>`<div class="term">${n}</div>`).join("")}<div class="term blank">？</div></div>
+    <div class="prompt">${questionIndex===2 ? getSumPrompt() : prompts[questionIndex]}</div>
+    ${questionIndex===2 ? `<div class="formula-hint">一般項：${s.generalTerm}</div>` : ""}
+    <div class="choices">${choices.map(c=>`<button class="choice" data-choice="${c}">${c}</button>`).join("")}</div>
+    <div class="feedback" id="feedback">答えを選んでね。</div>
+    <button class="next-btn" id="nextBtn" disabled>次へ進む</button>
+  </div>`;
+
+  document.querySelectorAll(".choice").forEach(btn=>
+    btn.addEventListener("click",()=>choose(btn.dataset.choice))
+  );
+  document.getElementById("nextBtn").addEventListener("click",goNext);
+}
+
+function choose(choice){
+  const q=currentStage().qs[questionIndex];
+  const feedback=document.getElementById("feedback");
+  const nextBtn=document.getElementById("nextBtn");
+
+  document.querySelectorAll(".choice").forEach(btn=>{
+    btn.classList.remove("wrong");
+    if(btn.dataset.choice===choice && choice!==q[0]) btn.classList.add("wrong");
+  });
+
+  if(choice===q[0]){
+    selected=choice;
+    document.querySelectorAll(".choice").forEach(btn=>{
+      if(btn.dataset.choice===q[0]) btn.classList.add("correct");
+      btn.disabled=true;
+    });
+    feedback.innerHTML=`正解！🎉<br>${q[2]}`;
+    nextBtn.disabled=false;
+  }else{
+    lives--;
+    renderSide();
+    if(lives<=0){
+      screen="gameover";
+      setTimeout(render,450);
+      return;
+    }
+    feedback.innerHTML=`惜しい！🥕が1つ減りました。もう一度考えてみよう。<br>ヒント：${getHint()}`;
+    nextBtn.disabled=true;
+  }
+}
+
+function getHint(){
+  if(questionIndex===0) return "隣どうしの差を見てみよう。";
+  if(questionIndex===1) return "n=1,2,3,... を入れたときに数列と合う式を探そう。";
+  return "一般項から最後の項を求めて、初項と最後の項を使おう。";
+}
+
+function goNext(){
+  selected=null;
+  if(questionIndex<2){
+    questionIndex++;
+    render();
+  }else{
+    gotItems[stageIndex]=true;
+    screen="item";
+    render();
+  }
+}
+
+function nextStage(){
+  screen="question";
+  questionIndex=0;
+  stageIndex++;
+  if(stageIndex>=4) stageIndex=0;
+  render();
+}
+
+function retryNextSet(){
+  setIndex=(setIndex+1)%sets.length;
+  stageIndex=0;
+  questionIndex=0;
+  lives=3;
+  selected=null;
+  gotItems=Array(4).fill(false);
+  stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);
+  screen="question";
+  render();
+}
+
+function resetGame(){
+  setIndex=0;
+  stageIndex=0;
+  questionIndex=0;
+  lives=3;
+  selected=null;
+  gotItems=Array(4).fill(false);
+  stageOrder=shuffleArray([0,1,2,3,4]).slice(0,4);
+  screen="question";
+  render();
+}
 document.getElementById("resetBtn").addEventListener("click",resetGame);render();
 </script>
 </body></html>
